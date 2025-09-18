@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+const ages = [19, 22, 19, 24, 20, 25, 26, 24, 25, 24];
+
+// Sort and find min & max
+const sortedAges = ages.sort((a, b) => a - b);
+const minAge = sortedAges[0];
+const maxAge = sortedAges[sortedAges.length - 1];
+
+console.log("Sorted Ages:", sortedAges);
+console.log("Min Age:", minAge);
+console.log("Max Age:", maxAge);
+
+// Median
+const mid = Math.floor(sortedAges.length / 2);
+let median;
+if (sortedAges.length % 2 === 0) {
+  median = (sortedAges[mid - 1] + sortedAges[mid]) / 2;
+} else {
+  median = sortedAges[mid];
+}
+console.log("Median Age:", median);
+
+//Average
+const sum = sortedAges.reduce((acc, val) => acc + val, 0);
+const average = sum / sortedAges.length;
+console.log("Average Age:", average);
+
+// Range
+const range = maxAge - minAge;
+console.log("Range:", range);
+
+// Compare (min - average) and (max - average)
+const minDiff = Math.abs(minAge - average);
+const maxDiff = Math.abs(maxAge - average);
+console.log("Min - Average:", minDiff);
+console.log("Max - Average:", maxDiff);
+
+// Countries array
+const countries = [
+  "Albania","Bolivia","Canada","Denmark","Ethiopia",
+  "Finland","Germany","Hungary","Ireland","Japan",
+  "Kenya","Luxembourg"
+];
+
+//Slice first 10 countries
+const firstTen = countries.slice(0, 10);
+console.log("First 10 Countries:", firstTen);
+
+//  Middle countries
+const middleIndex = Math.floor(countries.length / 2);
+let middleCountry;
+if (countries.length % 2 === 0) {
+  middleCountry = [countries[middleIndex - 1], countries[middleIndex]];
+} else {
+  middleCountry = countries[middleIndex];
+}
+console.log("Middle Countries:", middleCountry);
+
+//  Divide countries into two halves
+let firstHalf, secondHalf;
+if (countries.length % 2 === 0) {
+  firstHalf = countries.slice(0, middleIndex);
+  secondHalf = countries.slice(middleIndex);
+} else {
+  firstHalf = countries.slice(0, middleIndex + 1);
+  secondHalf = countries.slice(middleIndex + 1);
+}
+console.log("First Half:", firstHalf);
+console.log("Second Half:", secondHalf);
+
+</script>
+</html>
